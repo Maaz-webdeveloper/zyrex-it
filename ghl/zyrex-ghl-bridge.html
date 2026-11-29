@@ -281,9 +281,9 @@
     z-index: 999989; /* just below the navbar */
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
     max-width: calc(100% - 24px);
-    padding: 5px 5px 5px 22px;
+    padding: 4px 4px 4px 18px;
     border: 1px solid rgba(255, 204, 0, 0.22);
     border-radius: 999px;
     background:
@@ -306,7 +306,7 @@
   /* Medium weight: Garet 400 + a very thin stroke (same as the site's .zx-medium) */
   .zx-callbar-text {
     color: rgba(255, 255, 255, 0.9);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400 !important;
     -webkit-text-stroke: 0.035em currentColor;
     letter-spacing: 0.01em;
@@ -318,12 +318,12 @@
     display: inline-flex;
     align-items: center;
     flex: none;
-    height: 42px;
-    padding: 0 46px 0 22px;
+    height: 36px;
+    padding: 0 40px 0 16px;
     border-radius: 999px;
     background: linear-gradient(135deg, #ffdd65, #ffcc00);
     color: #000;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 400 !important;
     -webkit-text-stroke: 0.035em currentColor;
     letter-spacing: 0.12em;
@@ -339,8 +339,8 @@
     right: 4px;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background: #000;
     color: #ffcc00;
@@ -351,20 +351,20 @@
   .zx-callbar .zx-callbar-btn:hover i { transform: translate(3px, -50%); }
   /* Mobile: a bit smaller, never wider than the screen */
   @media (max-width: 767px) {
-    .zx-callbar { bottom: 14px; gap: 12px; padding: 4px 4px 4px 16px; }
-    .zx-callbar-text { font-size: 13px; }
-    .zx-callbar .zx-callbar-btn { height: 38px; padding: 0 40px 0 16px; font-size: 10px; }
-    .zx-callbar .zx-callbar-btn i { width: 30px; height: 30px; }
+    .zx-callbar { bottom: 14px; gap: 10px; padding: 3px 3px 3px 14px; }
+    .zx-callbar-text { font-size: 12px; }
+    .zx-callbar .zx-callbar-btn { height: 32px; padding: 0 36px 0 14px; font-size: 9px; }
+    .zx-callbar .zx-callbar-btn i { width: 26px; height: 26px; }
   }
   /* Very narrow phones: short text, so nothing wraps */
   @media (max-width: 419px) {
     .zx-callbar-text .zx-full { display: none; }
     .zx-callbar-text .zx-short { display: inline; }
     /* Short text = slimmer bar: less padding, tighter gap, smaller type and button */
-    .zx-callbar { padding: 3px 3px 3px 12px; gap: 8px; }
-    .zx-callbar-text { font-size: 12px; }
-    .zx-callbar .zx-callbar-btn { height: 34px; padding: 0 30px 0 14px; font-size: 9px; }
-    .zx-callbar .zx-callbar-btn i { width: 26px; height: 26px; }
+    .zx-callbar { padding: 2px 2px 2px 10px; gap: 6px; }
+    .zx-callbar-text { font-size: 11px; }
+    .zx-callbar .zx-callbar-btn { height: 28px; padding: 0 26px 0 12px; font-size: 8px; }
+    .zx-callbar .zx-callbar-btn i { width: 22px; height: 22px; }
   }
   /* Reduced motion: fade only, no slide */
   @media (prefers-reduced-motion: reduce) {
