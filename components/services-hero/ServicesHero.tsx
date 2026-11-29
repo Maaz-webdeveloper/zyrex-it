@@ -50,6 +50,7 @@ export default function ServicesHero() {
     const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
     const reduce = useRef(false);
     const rowRef = useRef<HTMLDivElement>(null);
+    const rootRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -107,12 +108,17 @@ export default function ServicesHero() {
     };
 
     return (
-        <section className="relative w-full overflow-hidden bg-[#0a0a0a] px-5 pt-[clamp(72px,9vw,140px)] pb-[clamp(64px,8vw,120px)] text-white">
+        <div
+            ref={rootRef}
+            id="services-hero"
+            className="relative flex min-h-(--hero-h) w-full flex-col overflow-hidden bg-[#0a0a0a] text-white min-[900px]:h-(--hero-h)"
+            style={{ "--hero-h": "var(--zx-vh, 100svh)" } as React.CSSProperties}
+        >
             {/* Heading: same pattern as Team (pill, heading with gold shine accent, paragraph) */}
-            <div className="mx-auto flex max-w-[72rem] flex-col items-center text-center">
+            <div className="mx-auto flex max-w-[72rem] flex-col items-center text-center flex-1 justify-center pt-[clamp(96px,6vw,120px)] pb-[clamp(40px,3vw,60px)] px-5">
                 <OutlinePill>{COPY.label}</OutlinePill>
                 <h1
-                    className="mt-6 text-[clamp(2.2rem,3.6vw,4rem)] leading-[1.08] font-normal tracking-[-0.02em] max-[480px]:text-[length:calc((100vw-40px)*0.082)] min-[900px]:whitespace-nowrap"
+                    className="mt-5 text-[clamp(2rem,3.2vw,3.6rem)] leading-[1.08] font-normal tracking-[-0.02em] max-[480px]:text-[length:calc((100vw-40px)*0.082)] min-[900px]:whitespace-nowrap"
                     style={{ WebkitTextStroke: HEADING_STROKE }}
                 >
                     {COPY.heading}{" "}
@@ -122,13 +128,13 @@ export default function ServicesHero() {
                         style={{
                             backgroundImage: SHINE,
                             backgroundSize: "200% 100%",
-                            WebkitTextStroke: "0.024em transparent", // Garet has no 500/600: this thickens the letters; bg-clip-text fills the stroke with the gold shine, so no outline
+                            WebkitTextStroke: "0.024em transparent",
                         }}
                     >
                         {COPY.headingAccent}
                     </span>
                 </h1>
-                <p className="mt-5 max-w-[46rem] text-[clamp(14px,1.15vw,17px)] leading-[1.65] text-balance text-white/75">{COPY.text}</p>
+                <p className="mt-4 max-w-[46rem] text-[clamp(13px,1.05vw,16px)] leading-[1.65] text-balance text-white/75">{COPY.text}</p>
             </div>
 
             {/* Cards. @container: the open content box is sized from the row width (cqw), not from the card */}
@@ -136,7 +142,7 @@ export default function ServicesHero() {
                 ref={rowRef}
                 onPointerEnter={onMouse(true)}
                 onPointerLeave={onMouse(false)}
-                className="@container mx-auto mt-[clamp(40px,3.6vw,56px)] flex w-full max-w-[80rem] flex-col gap-3 [--gap:12px] [--strip:clamp(72px,6vw,104px)] md:h-[clamp(440px,calc(var(--zx-vh,100svh)*0.64),640px)] md:flex-row"
+                className="@container mx-auto flex w-full max-w-[80rem] flex-col gap-3 [--gap:12px] [--strip:clamp(72px,6vw,104px)] md:h-[clamp(360px,calc(var(--zx-vh,100svh)*0.52),520px)] md:flex-row pb-[clamp(40px,3vw,60px)]"
             >
                 {CORE_SERVICES.map((s, i) => {
                     const isOpen = i === open;
@@ -255,6 +261,6 @@ export default function ServicesHero() {
                     );
                 })}
             </div>
-        </section>
+        </div>
     );
 }

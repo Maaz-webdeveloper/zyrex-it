@@ -17,10 +17,13 @@ Replace the whole content of these elements with the new version of the file. Th
 | id | GHL element | Paste the whole file |
 |---|---|---|
 | `#about` | Pillars | `ghl/pillars-embed.html` (now starts with `<div id="about"></div>`) |
-| `#services` | Services | `ghl/services-embed.html` (now starts with `<div id="services"></div>`) |
+| `#services` | Services page hero (full-screen) | `ghl/services-hero-embed.html` (starts with `<div id="services-hero"></div>`) |
+| `#services` | Services (heading + stage cards) | `ghl/services-embed.html` (now starts with `<div id="services"></div>`) |
 
 The Bridge (`ghl/zyrex-ghl-bridge.html`) changed too: paste it into the **GHL Bridge** element again
 (navbar links stop below the navbar when they scroll up, so it does not cover the top of the section).
+
+> **Important:** `/embed/services-hero` is the **Services page hero** — it fills the full viewport at the top of the Services page. It is NOT used on the home page. The Services page should have TWO embeds in order: first `services-hero-embed.html` (the full-screen hero), then `services-embed.html` (the stacking cards section below it). Both use the same `#services` anchor; the bridge handles scrolling to the correct position.
 
 ---
 

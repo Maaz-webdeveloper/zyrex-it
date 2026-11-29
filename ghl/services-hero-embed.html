@@ -1,10 +1,11 @@
 <!-- ═══════════════════════════════════════════════════════════
-     ZYREX IT | Services page hero (heading + expanding service cards)
-     Paste into ONE Custom HTML element at the top of the Services page.
+     ZYREX IT | Services page hero (full-screen, heading + expanding service cards)
+     Paste into ONE Custom HTML element AT THE TOP OF THE SERVICES PAGE (first section).
+     This is the page hero — it fills the viewport on load. Do NOT place on the home page.
 
      Iframe: /embed/services-hero. The bridge (zyrex-ghl-bridge.html) sets its height and the
-     screen height it uses, so the bridge must be on this page too (right after the preloader).
-     The empty #services-hero div is a scroll target, like the other sections.
+     screen height it uses (--zx-vh), so the bridge must be on this page too (right after the preloader).
+     The empty #services-hero div is the scroll anchor for "Services" links.
      ═══════════════════════════════════════════════════════════ -->
 <div id="services-hero"></div>
 <style>
