@@ -56,6 +56,20 @@ body {
   color-scheme: dark;
 }
 
+/* Hide the page scrollbar on the standalone site (scrolling still works, smooth via Lenis).
+   Same effect as ghl/zyrex-ghl-bridge.html: Firefox, Chrome/Edge and Safari. */
+html,
+body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* old Edge/IE */
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome/Edge/Safari */
+  width: 0;
+  height: 0;
+}
+
 /* Standalone page fallback: use 100svh if --zx-vh is not set by EmbedShell */
 :root {
   --zx-vh: 100svh;
