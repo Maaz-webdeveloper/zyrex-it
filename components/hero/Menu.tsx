@@ -56,13 +56,28 @@ export default function Menu({ open, origin, onClose }: MenuProps) {
         canHover.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     }, []);
 
-    // Menu open -> the GHL page cannot scroll (only in iframe)
+    // Menu open -> lock scroll (GHL page via lockParentScroll, standalone via Lenis)
     useEffect(() => {
-        if (inIframe()) lockParentScroll(open);
+        if (inIframe()) {
+            lockParentScroll(open);
+        } else {
+            const lenis = window.__zyrexLenis;
+            if (lenis) {
+                if (open) lenis.stop();
+                else lenis.start();
+            }
+        }
     }, [open]);
+
+    // Cleanup on unmount: ensure scroll is unlocked
     useEffect(() => {
-        if (inIframe()) return () => lockParentScroll(false);
-        return () => {};
+        return () => {
+            if (inIframe()) lockParentScroll(false);
+            else {
+                const lenis = window.__zyrexLenis;
+                if (lenis) lenis.start();
+            }
+        };
     }, []);
 
     // Esc closes the menu
@@ -120,7 +135,31 @@ export default function Menu({ open, origin, onClose }: MenuProps) {
     const servicesListVisible = open && mobileServices;
     const spotlight = megaVisible || servicesListVisible; // dim the other links
 
-    // Link click: close menu, then smooth-scroll. In standalone mode uses native scroll, in iframe sends to parent.
+    // Smooth scroll to target using Lenis (standalone) or parent (iframe)
+    const scrollToTarget = (href: string) => {
+        if (inIframe()) {
+            scrollParentTo(href);
+        } else {
+            const lenis = window.__zyrexLenis;
+            if (lenis) {
+                if (href === "#" || href === "#top") {
+                    lenis.scrollTo(0, { immediate: false });
+                } else {
+                    const el = document.querySelector(href);
+                    if (el) lenis.scrollTo(el, { duration: 1.4, force: true });
+                }
+            } else {
+                // Fallback if Lenis not ready
+                if (href === "#" || href === "#top") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } else {
+                    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+                }
+            }
+        }
+    };
+
+    // Link click: close menu, then smooth-scroll via Lenis or parent
     const go = (href: string) => (e: React.MouseEvent) => {
         e.preventDefault();
         setMega(false);
@@ -128,15 +167,7 @@ export default function Menu({ open, origin, onClose }: MenuProps) {
         onClose();
         if (inIframe()) lockParentScroll(false);
         setTimeout(() => {
-            if (inIframe()) {
-                scrollParentTo(href);
-            } else {
-                if (href === "#" || href === "#top") {
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                } else {
-                    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-                }
-            }
+            scrollToTarget(href);
         }, 150);
     };
 

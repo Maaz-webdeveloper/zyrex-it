@@ -11,18 +11,23 @@ type NavbarProps = {
 const EASE = "ease-[cubic-bezier(0.76,0,0.24,1)]";
 
 export default function Navbar({ open, onToggle }: NavbarProps) {
-    // In standalone mode, use native smooth scroll instead of sending to parent
+    // Smooth scroll to top using Lenis (standalone) or parent (iframe)
     const scrollToTop = () => {
         if (inIframe()) {
             scrollParentTo("#top");
         } else {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            const lenis = window.__zyrexLenis;
+            if (lenis) {
+                lenis.scrollTo(0, { immediate: false });
+            } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
         }
     };
 
     return (
         <header className="absolute inset-x-0 top-0 z-50 flex items-center justify-between px-4 py-3.5 sm:px-[round(clamp(12px,2.5vw,40px),1px)] sm:py-[22px]" data-anim="nav">
-            {/* Logo: scrolls to top. In standalone mode uses native scroll, in iframe sends to parent. */}
+            {/* Logo: scrolls to top. In standalone mode uses Lenis, in iframe sends to parent. */}
             <a
                 href="#top"
                 aria-label="ZYREX IT, back to top"
