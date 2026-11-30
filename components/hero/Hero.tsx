@@ -13,6 +13,7 @@ import HeroBackdrop from "./HeroBackdrop";
 import HeroDetails from "./HeroDetails";
 import { usePreloaderDone } from "@/components/embed/usePreloaderDone";
 import { signalReady } from "@/lib/embed";
+import { inIframe } from "@/lib/embed";
 import { MAGNET } from "@/components/ui/GoldButton";
 
 gsap.registerPlugin(useGSAP);
@@ -35,19 +36,21 @@ export default function Hero() {
     }, []);
     const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-    // 1. Tell the GHL preloader when our images and fonts are loaded
+    // 1. Tell the GHL preloader when our images and fonts are loaded (only in iframe)
     useEffect(() => {
-        const images = HERO_IMAGES.map(
-            (src) =>
-                new Promise<void>((resolve) => {
-                    const img = new Image();
-                    img.onload = () => resolve();
-                    img.onerror = () => resolve();
-                    img.src = src;
-                })
-        );
-        const fonts = document.fonts?.ready ?? Promise.resolve();
-        Promise.all([...images, fonts]).then(() => signalReady(pathname));
+        if (inIframe()) {
+            const images = HERO_IMAGES.map(
+                (src) =>
+                    new Promise<void>((resolve) => {
+                        const img = new Image();
+                        img.onload = () => resolve();
+                        img.onerror = () => resolve();
+                        img.src = src;
+                    })
+            );
+            const fonts = document.fonts?.ready ?? Promise.resolve();
+            Promise.all([...images, fonts]).then(() => signalReady(pathname));
+        }
     }, [pathname]);
 
     // 2. Hide everything that animates in (before the first paint)

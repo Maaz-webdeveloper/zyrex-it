@@ -1,6 +1,7 @@
 "use client";
 
-import { scrollParentTo } from "@/lib/embed";
+import { useEffect } from "react";
+import { scrollParentTo, inIframe } from "@/lib/embed";
 import GoldButton from "@/components/ui/GoldButton";
 
 // Size/shape of the outline button (the gold one is components/ui/GoldButton.tsx, same size)
@@ -12,10 +13,18 @@ const OUTLINE_MOBILE =
     "max-[560px]:border-[1.5px] max-[560px]:border-transparent max-[560px]:[background:linear-gradient(100deg,rgba(255,204,0,0.22),transparent_42%,transparent_62%,rgba(255,204,0,0.18))_padding-box,linear-gradient(#0b0b0b,#0b0b0b)_padding-box,linear-gradient(135deg,#ffdd65,#ffcc00)_border-box]";
 
 export default function HeroButtons() {
-    // Button click: smooth-scroll the GHL page to that section
+    // Button click: smooth-scroll. In standalone mode uses native scroll, in iframe sends to parent.
     const go = (href: string) => (e: React.MouseEvent) => {
         e.preventDefault();
-        scrollParentTo(href);
+        if (inIframe()) {
+            scrollParentTo(href);
+        } else {
+            if (href === "#" || href === "#top") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+            }
+        }
     };
 
     return (

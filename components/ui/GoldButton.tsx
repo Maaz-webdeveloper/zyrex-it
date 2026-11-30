@@ -4,11 +4,11 @@
 // Gold gradient, heavy small caps, black circle with an arrow on the right.
 // Hover: lifts a little with a gold shadow, the arrow nudges right.
 // Magnetic (mouse devices, no reduced motion): the button follows the mouse a little.
-// Section links ("#contact") smooth-scroll the GHL page.
+// Section links ("#contact") smooth-scroll the GHL page (or native scroll in standalone mode).
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { scrollParentTo } from "@/lib/embed";
+import { scrollParentTo, inIframe } from "@/lib/embed";
 
 export const MAGNET = 0.3; // how strongly the button follows the mouse (the hero uses this too)
 
@@ -52,17 +52,27 @@ export default function GoldButton({
         };
     }, [magnetic]);
 
+    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        onClick?.(e);
+        if (e.defaultPrevented || !href.startsWith("#")) return;
+        e.preventDefault();
+        if (inIframe()) {
+            scrollParentTo(href);
+        } else {
+            if (href === "#" || href === "#top") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    };
+
     return (
         <a
             ref={ref}
             href={href}
             {...rest}
-            onClick={(e) => {
-                onClick?.(e);
-                if (e.defaultPrevented || !href.startsWith("#")) return;
-                e.preventDefault();
-                scrollParentTo(href);
-            }}
+            onClick={handleClick}
             className={`group/gold relative inline-flex h-[42px] w-fit min-w-[170px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--color-accent-light),var(--color-accent))] pr-[34px] pl-3.5 text-[11px] leading-none zx-medium tracking-[0.12em] whitespace-nowrap text-black uppercase transition-[translate,box-shadow,opacity] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(255,204,0,0.35)] max-[560px]:h-[44px] max-[560px]:pr-7 max-[560px]:pl-2 max-[560px]:text-[10px] ${className}`}
         >
             {/* Side padding keeps long labels clear of the arrow; "Book a call" sits exactly where it does in the hero */}

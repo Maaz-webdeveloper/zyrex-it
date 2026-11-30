@@ -1,6 +1,7 @@
 "use client";
 
-import { scrollParentTo } from "@/lib/embed";
+import { useEffect } from "react";
+import { scrollParentTo, inIframe } from "@/lib/embed";
 
 type NavbarProps = {
     open: boolean;
@@ -10,13 +11,18 @@ type NavbarProps = {
 const EASE = "ease-[cubic-bezier(0.76,0,0.24,1)]";
 
 export default function Navbar({ open, onToggle }: NavbarProps) {
+    // In standalone mode, use native smooth scroll instead of sending to parent
+    const scrollToTop = () => {
+        if (inIframe()) {
+            scrollParentTo("#top");
+        } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    };
+
     return (
         <header className="absolute inset-x-0 top-0 z-50 flex items-center justify-between px-4 py-3.5 sm:px-[round(clamp(12px,2.5vw,40px),1px)] sm:py-[22px]" data-anim="nav">
-            {/* Logo: scrolls the GHL page back to the top.
-                logo.png has transparent space around the letters: 10.19% of its width on the left (width = 3.28 x height),
-                and more on top (30.3%) than at the bottom (25.6%). The margin pulls the "Z" out so its gap to the screen edge
-                equals the MENU button's visible gap on the right (2px inside the button box); the small lift puts the
-                letters on the same center line as the button. Both follow --logo-h, so they are right at every size. */}
+            {/* Logo: scrolls to top. In standalone mode uses native scroll, in iframe sends to parent. */}
             <a
                 href="#top"
                 aria-label="ZYREX IT, back to top"
@@ -24,7 +30,7 @@ export default function Navbar({ open, onToggle }: NavbarProps) {
                 onClick={(e) => {
                     e.preventDefault();
                     if (open) onToggle();
-                    scrollParentTo("#top");
+                    scrollToTop();
                 }}
             >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

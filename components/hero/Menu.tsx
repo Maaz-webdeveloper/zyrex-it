@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { lockParentScroll, scrollParentTo } from "@/lib/embed";
+import { lockParentScroll, scrollParentTo, inIframe } from "@/lib/embed";
 import { CORE_SERVICES, ServiceIcon } from "@/components/services/core";
 
 const MENU_ITEMS = [
@@ -56,11 +56,14 @@ export default function Menu({ open, origin, onClose }: MenuProps) {
         canHover.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     }, []);
 
-    // Menu open -> the GHL page cannot scroll
+    // Menu open -> the GHL page cannot scroll (only in iframe)
     useEffect(() => {
-        lockParentScroll(open);
+        if (inIframe()) lockParentScroll(open);
     }, [open]);
-    useEffect(() => () => lockParentScroll(false), []);
+    useEffect(() => {
+        if (inIframe()) return () => lockParentScroll(false);
+        return () => {};
+    }, []);
 
     // Esc closes the menu
     useEffect(() => {
@@ -117,14 +120,24 @@ export default function Menu({ open, origin, onClose }: MenuProps) {
     const servicesListVisible = open && mobileServices;
     const spotlight = megaVisible || servicesListVisible; // dim the other links
 
-    // Link click: close menu, then smooth-scroll the GHL page to that section
+    // Link click: close menu, then smooth-scroll. In standalone mode uses native scroll, in iframe sends to parent.
     const go = (href: string) => (e: React.MouseEvent) => {
         e.preventDefault();
         setMega(false);
         setMobileServices(false);
         onClose();
-        lockParentScroll(false);
-        setTimeout(() => scrollParentTo(href), 150);
+        if (inIframe()) lockParentScroll(false);
+        setTimeout(() => {
+            if (inIframe()) {
+                scrollParentTo(href);
+            } else {
+                if (href === "#" || href === "#top") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } else {
+                    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+                }
+            }
+        }, 150);
     };
 
     // "Services": on mouse devices it goes to the section (the panel opens on hover);
