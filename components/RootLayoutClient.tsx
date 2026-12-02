@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import SmoothScroll from "@/components/SmoothScroll";
+import Navbar from "@/components/Navbar";
 import { ReactNode } from "react";
 
 export default function RootLayoutClient({ children }: { children: ReactNode }) {
@@ -11,6 +12,7 @@ export default function RootLayoutClient({ children }: { children: ReactNode }) 
   return (
     <>
       {!isEmbed && <SmoothScroll />}
+      {!isEmbed && <Navbar />}
       {children}
     </>
   );

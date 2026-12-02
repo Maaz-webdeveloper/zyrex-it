@@ -154,3 +154,182 @@ nav,
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* ==========================================================================
+   Sticky navbar — copied from ghl/zyrex-ghl-bridge.html (section 6)
+   Class names kept exactly the same so styling matches 1:1.
+   ========================================================================== */
+.zx-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 999990; /* above the page, below the cursor ball (999998) and the preloader (999999) */
+  width: min(1180px, calc(100% - 32px));
+  transform: translate3d(-50%, calc(-100% - 28px), 0);
+  visibility: hidden;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.55s;
+  will-change: transform;
+}
+.zx-nav.is-shown {
+  transform: translate3d(-50%, 0, 0);
+  visibility: visible;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.zx-nav-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 22px; /* right gap (to the gold button) = left gap (to the logo) */
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  border-radius: 999px;
+  background:
+    radial-gradient(160px 70px at 0% 0%, rgba(255, 204, 0, 0.22), transparent 70%),
+    radial-gradient(160px 70px at 100% 100%, rgba(255, 221, 101, 0.18), transparent 70%),
+    rgba(14, 14, 14, 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.zx-nav a { text-decoration: none; -webkit-tap-highlight-color: transparent; }
+/* The PNG has empty space around the letters: the negative margins trim it, the ratio stays natural */
+.zx-nav-logo { display: block; flex: none; --h: 66px; }
+.zx-nav-logo img {
+  display: block;
+  height: var(--h);
+  width: auto;
+  max-width: none;
+  margin: calc(var(--h) * -0.3) calc(var(--h) * -0.33) calc(var(--h) * -0.257) calc(var(--h) * -0.336);
+}
+.zx-nav-links { display: flex; align-items: center; gap: 30px; margin: 0 auto; padding: 0; list-style: none; }
+.zx-nav-link {
+  position: relative;
+  padding: 6px 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.zx-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #ffdd65, #ffcc00);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.zx-nav-link:hover, .zx-nav-link:focus-visible { color: #ffcc00; }
+.zx-nav-link:hover::after, .zx-nav-link:focus-visible::after { transform: scaleX(1); }
+.zx-nav-right { display: flex; align-items: center; gap: 22px; flex: none; }
+.zx-nav-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 42px 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffdd65, #ffcc00);
+  color: #000;
+  font-size: 11px;
+  font-weight: 400; /* medium look: 400 + a very thin stroke, same as the site's .zx-medium buttons */
+  -webkit-text-stroke: 0.035em currentColor;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+/* Medium label (same as the site's GoldButton: Garet 400 + 0.035em stroke). !important + extra specificity,
+   so GHL's own link/button styles can't put it back to bold */
+.zx-nav .zx-nav-cta {
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0.035em currentColor !important;
+}
+.zx-nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255, 204, 0, 0.42); }
+.zx-nav-cta i {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #000;
+  color: #ffcc00;
+  transform: translateY(-50%);
+  transition: transform 0.3s ease;
+}
+.zx-nav-cta:hover i { transform: translate(3px, -50%); }
+.zx-nav-menu-btn {
+  display: none;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 204, 0, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.zx-nav-menu-btn span { display: block; width: 16px; height: 1.5px; background: #fff; transition: transform 0.3s ease; }
+.zx-nav-menu-btn span + span { margin-top: 5px; }
+.zx-nav.is-open .zx-nav-menu-btn span:first-child { transform: translateY(3.25px) rotate(45deg); }
+.zx-nav.is-open .zx-nav-menu-btn span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+.zx-nav-drop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  display: none;
+  padding: 10px;
+  border: 1px solid rgba(255, 204, 0, 0.2);
+  border-radius: 22px;
+  background: rgba(12, 12, 12, 0.96);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.zx-nav-drop a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+}
+.zx-nav-drop a:hover, .zx-nav-drop a:focus-visible { color: #ffcc00; background: rgba(255, 204, 0, 0.06); }
+/* Mobile: slim bar with only the logo and the menu button; the "Contact" button lives in the dropdown */
+@media (max-width: 767px) {
+  .zx-nav { top: 12px; width: calc(100% - 24px); }
+  .zx-nav-bar { height: 50px; gap: 10px; padding: 0 5px 0 16px; }
+  .zx-nav-logo { --h: 40px; }
+  .zx-nav-links, .zx-nav-right > .zx-nav-cta { display: none; }
+  .zx-nav-right { margin-left: auto; }
+  .zx-nav-menu-btn { display: flex; width: 40px; height: 40px; }
+  .zx-nav-drop { top: calc(100% + 6px); padding: 8px; border-radius: 20px; }
+  .zx-nav-drop a { padding: 0 14px; line-height: 46px; } /* 46px tall: comfortable to tap */
+  .zx-nav-drop .zx-nav-cta {
+    display: flex;
+    justify-content: center;
+    height: 48px;
+    margin-top: 8px;
+    padding: 0 46px;
+    border-radius: 999px;
+    color: #000;
+    font-size: 12px;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffdd65, #ffcc00);
+  }
+  .zx-nav-drop .zx-nav-cta:hover, .zx-nav-drop .zx-nav-cta:focus-visible { color: #000; background: linear-gradient(135deg, #ffdd65, #ffcc00); }
+  .zx-nav-drop .zx-nav-cta i { width: 38px; height: 38px; }
+  .zx-nav.is-open .zx-nav-drop { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zx-nav, .zx-nav.is-shown { transition: none; }
+}
